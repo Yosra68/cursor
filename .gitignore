@@ -1,0 +1,14 @@
+# Compiled Java class files (from running javac directly in java-basics/)
+*.class
+
+# Maven build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+out/
+
+# OS files
+.DS_Store
