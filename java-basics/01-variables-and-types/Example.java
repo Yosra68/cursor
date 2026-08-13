@@ -29,14 +29,39 @@ public class Example {
         final double TAX_RATE = 0.09;
         System.out.println("Tax rate: " + TAX_RATE);
 
-        // تبدیل نوع (casting)
-        double preciseValue = 19.99;
-        int roundedDown = (int) preciseValue; // بخش اعشاری قطع می‌شود
-        System.out.println("preciseValue as int (truncated): " + roundedDown);
-
+        // تبدیل نوع (casting) - Widening: خودکار، بدون خطر از دست دادن داده
         int wholeNumber = 5;
         double widened = wholeNumber; // تبدیل خودکار از int به double
         System.out.println("wholeNumber as double: " + widened);
+
+        // Narrowing: دستی، (int)/(double)/... لازم دارد، و بخش اعشاری قطع می‌شود (نه رند)
+        double preciseValue = 19.99;
+        int truncated = (int) preciseValue;
+        System.out.println("(int) 19.99 = " + truncated); // 19، نه 20
+
+        double negativeValue = -19.99;
+        int truncatedNegative = (int) negativeValue;
+        System.out.println("(int) -19.99 = " + truncatedNegative); // -19، نه -20 (به سمت صفر می‌رود)
+
+        // اگر واقعاً رند کردن (نه قطع کردن) می‌خواهی:
+        long properlyRounded = Math.round(preciseValue);
+        System.out.println("Math.round(19.99) = " + properlyRounded); // 20
+
+        // Narrowing خطرناک: اگر مقدار در بازه‌ی نوع مقصد جا نشود، عدد "می‌پیچد" (wrap around)
+        int outOfByteRange = 130;
+        byte wrappedByte = (byte) outOfByteRange;
+        System.out.println("(byte) 130 = " + wrappedByte); // -126، نه 130!
+
+        long bigLong = 10_000_000_000L;
+        int wrappedInt = (int) bigLong;
+        System.out.println("(int) 10_000_000_000L = " + wrappedInt); // یک عدد کاملاً بی‌ربط
+
+        // char در پس‌زمینه فقط یک عدد صحیح ۱۶ بیتی است (کد یونیکد)
+        char letter = 'A';
+        int letterAsCode = letter; // widening خودکار
+        System.out.println("'A' as int = " + letterAsCode); // 65
+        char codeAsChar = (char) 66; // narrowing دستی
+        System.out.println("(char) 66 = " + codeAsChar); // 'B'
 
         // بازه‌ی مقادیر int و long
         System.out.println("Integer.MAX_VALUE: " + Integer.MAX_VALUE);
