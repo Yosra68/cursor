@@ -1,5 +1,39 @@
 public class Example {
+
+    // همان مثالی که در README بررسی شد، به شکل یک متد تا با چند مقدار مختلف تست‌اش کنیم
+    static void checkDayFa(String day) {
+        System.out.println("--- day = " + day + " ---");
+        switch (day) {
+            case "SATURDAY":
+            case "SUNDAY":
+                System.out.println("تعطیل است");
+                break;
+            default:
+                System.out.println("روز کاری است");
+                break;
+        }
+    }
+
     public static void main(String[] args) {
+        // تست همان مثال با چند مقدار مختلف
+        checkDayFa("MONDAY");   // چاپ می‌شود: روز کاری است (چون به هیچ case نمی‌خورد)
+        checkDayFa("SATURDAY"); // چاپ می‌شود: تعطیل است
+        checkDayFa("SUNDAY");   // چاپ می‌شود: تعطیل است (چون case SATURDAY و SUNDAY پشت‌سرهم‌اند)
+
+        // نشان دادن خطر فراموش کردن break: بدون break، اجرا به case/default بعدی هم "سقوط" می‌کند
+        System.out.println("--- بدون break (خطرناک!) ---");
+        String dangerousDay = "SATURDAY";
+        switch (dangerousDay) {
+            case "SATURDAY":
+                System.out.println("Case SATURDAY matched");
+                // عمداً بدون break گذاشته شده تا سقوط (fall-through) را ببینیم
+            case "SUNDAY":
+                System.out.println("تعطیل است");
+                // عمداً بدون break
+            default:
+                System.out.println("روز کاری است"); // این خط اشتباهاً چاپ می‌شود، چون break نبود!
+        }
+
         int score = 75;
 
         // if / else if / else
