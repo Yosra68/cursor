@@ -61,5 +61,10 @@ public class Example {
         System.out.println("1.005 * 100 = " + (1.005 * 100)); // 100.49999999999999 <- رو به پایین
         System.out.println("Exact value stored for 0.1: " + new java.math.BigDecimal(0.1));
         System.out.println("Exact value stored for 1.005: " + new java.math.BigDecimal(1.005));
+
+        // مثال واقعی از جایی که long لازم است: زمان به میلی‌ثانیه از سال 1970 از بازه‌ی int رد می‌شود
+        long currentTimeMillis = System.currentTimeMillis();
+        System.out.println("Current time in millis (long): " + currentTimeMillis);
+        System.out.println("Is it bigger than Integer.MAX_VALUE? " + (currentTimeMillis > Integer.MAX_VALUE));
     }
 }
