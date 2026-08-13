@@ -37,5 +37,24 @@ public class Example {
         int wholeNumber = 5;
         double widened = wholeNumber; // تبدیل خودکار از int به double
         System.out.println("wholeNumber as double: " + widened);
+
+        // بازه‌ی مقادیر int و long
+        System.out.println("Integer.MAX_VALUE: " + Integer.MAX_VALUE);
+        System.out.println("Integer.MIN_VALUE: " + Integer.MIN_VALUE);
+        System.out.println("Long.MAX_VALUE: " + Long.MAX_VALUE);
+        System.out.println("Long.MIN_VALUE: " + Long.MIN_VALUE);
+
+        // Overflow: وقتی از بیشترین مقدار int رد شویم
+        int max = Integer.MAX_VALUE;
+        System.out.println("max + 1 (overflow!): " + (max + 1)); // به کمترین مقدار برمی‌گردد
+
+        // دقت float در مقابل double
+        float lessPreciseValue = 1.23456789f;
+        double morePreciseValue = 1.23456789012345678;
+        System.out.println("float precision: " + lessPreciseValue);
+        System.out.println("double precision: " + morePreciseValue);
+
+        // حتی double هم صددرصد دقیق نیست
+        System.out.println("0.1 + 0.2 = " + (0.1 + 0.2)); // 0.30000000000000004، نه 0.3 دقیق
     }
 }
