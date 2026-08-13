@@ -11,6 +11,17 @@ public class Example {
         System.out.println("5 / 2 (int) = " + (5 / 2));       // 2
         System.out.println("5.0 / 2 (double) = " + (5.0 / 2)); // 2.5
 
+        // اولویت عملگرها: ضرب/تقسیم قبل از جمع/تفریق
+        System.out.println("2 + 3 * 4 = " + (2 + 3 * 4));             // 14، نه 20
+        System.out.println("(2 + 3) * 4 = " + ((2 + 3) * 4));         // 20، چون پرانتز اولویت را عوض کرد
+        System.out.println("10 - 4 / 2 = " + (10 - 4 / 2));           // 8
+        System.out.println("10 % 3 + 1 = " + (10 % 3 + 1));           // 2
+        System.out.println("2 + 3 * 4 - 6 / 2 = " + (2 + 3 * 4 - 6 / 2)); // 11
+
+        // اولویت بین دسته‌های مختلف عملگر (ریاضی، مقایسه‌ای، منطقی)
+        System.out.println("5 + 3 > 2 * 3 = " + (5 + 3 > 2 * 3));                     // true
+        System.out.println("true || false && false = " + (true || false && false));   // true
+
         // عملگرهای مقایسه‌ای
         int a = 10;
         int b = 20;
