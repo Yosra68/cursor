@@ -57,12 +57,25 @@ public class Example {
                 break;
         }
 
-        // switch expression (سینتکس مدرن)
+        // switch expression (سینتکس مدرن) - همان مثال با متن فارسی، مطابق README
         String dayType = switch (day) {
-            case "SATURDAY", "SUNDAY" -> "Weekend";
-            default -> "Weekday";
+            case "SATURDAY", "SUNDAY" -> "تعطیل";
+            default -> "کاری";
         };
-        System.out.println("Day type: " + dayType);
+        System.out.println("Day type: " + dayType); // چاپ می‌شود: تعطیل (چون day = "SATURDAY")
+
+        // نسخه‌ی با بلوک و yield، برای وقتی هر شاخه بیشتر از یک خط کد نیاز دارد
+        String dayTypeWithBlock = switch (day) {
+            case "SATURDAY", "SUNDAY" -> {
+                System.out.println("Checking weekend for: " + day);
+                yield "تعطیل"; // مقدار نهایی همین شاخه
+            }
+            default -> {
+                System.out.println("Checking weekday for: " + day);
+                yield "کاری";
+            }
+        };
+        System.out.println("Day type (with block): " + dayTypeWithBlock);
 
         // عملگر سه‌تایی
         int age = 20;
