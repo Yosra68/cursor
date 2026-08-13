@@ -40,5 +40,18 @@ public class Example {
             }
             System.out.println(i);
         }
+
+        // break با label: خروج از حلقه‌ی بیرونی، نه فقط داخلی
+        System.out.println("--- labeled break ---");
+        outer:
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (j == 1) {
+                    System.out.println("breaking outer loop at i=" + i + ", j=" + j);
+                    break outer;
+                }
+                System.out.println("i=" + i + ", j=" + j);
+            }
+        }
     }
 }
