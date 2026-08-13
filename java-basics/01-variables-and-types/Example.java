@@ -56,5 +56,10 @@ public class Example {
 
         // حتی double هم صددرصد دقیق نیست
         System.out.println("0.1 + 0.2 = " + (0.1 + 0.2)); // 0.30000000000000004، نه 0.3 دقیق
+
+        // گرد کردن همیشه یک‌طرفه نیست: گاهی رو به بالا، گاهی رو به پایین
+        System.out.println("1.005 * 100 = " + (1.005 * 100)); // 100.49999999999999 <- رو به پایین
+        System.out.println("Exact value stored for 0.1: " + new java.math.BigDecimal(0.1));
+        System.out.println("Exact value stored for 1.005: " + new java.math.BigDecimal(1.005));
     }
 }
