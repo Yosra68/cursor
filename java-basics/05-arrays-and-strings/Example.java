@@ -44,6 +44,25 @@ public class Example {
         String featureName = "Login Feature";
         System.out.println("substring: " + featureName.substring(0, 5)); // "Login"
 
+        // فرق "" (رشته‌ی خالی) با null
+        String empty = "";
+        String nullStr = null;
+        System.out.println("empty.length(): " + empty.length());   // 0، کار می‌کند
+        System.out.println("empty == null: " + (empty == null));   // false
+
+        try {
+            System.out.println(nullStr.length()); // خطا می‌دهد
+        } catch (NullPointerException e) {
+            System.out.println("Caught NullPointerException on nullStr.length()");
+        }
+
+        // بررسی امن با ترتیب درست (null اول، به‌خاطر short-circuit عملگر ||)
+        System.out.println("Safe null-or-empty check: " + (nullStr == null || nullStr.isEmpty()));
+
+        // ترفند امن برای equals: رشته‌ی ثابت را اول بنویس
+        String status = null;
+        System.out.println("\"active\".equals(status): " + "active".equals(status)); // false، بدون خطا
+
         // فرمت‌دهی رشته
         String message = String.format("User %s scored %d points", "Ali", 90);
         System.out.println(message);

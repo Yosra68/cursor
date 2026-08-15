@@ -45,6 +45,62 @@ System.out.println(text.substring(0, 5));    // "Hello" (از اندیس 0 تا 
 "abc".equalsIgnoreCase("ABC") // true - بدون توجه به حروف بزرگ/کوچک
 ```
 
+### فرق `String str = "";` با `String str = null;`
+
+این یکی از رایج‌ترین منابع باگ در جاواست، پس خوب دقت کن:
+
+| | `String str = "";` | `String str = null;` |
+|---|---|---|
+| یعنی چه؟ | یک شیء `String` **واقعی** وجود دارد، ولی هیچ کاراکتری داخلش نیست (رشته‌ی خالی) | `str` اصلاً به هیچ شیءای اشاره نمی‌کند (یادت هست ماژول ۰۷: پیش‌فرض Object ها `null` است) |
+| `str.length()` | `0` (کار می‌کند، چون شیء واقعی وجود دارد) | **`NullPointerException`** (خطا در زمان اجرا؛ نمی‌شود روی "هیچ‌چیز" متد صدا زد) |
+| `str.equals("")` | `true` | **`NullPointerException`** |
+| `str == null` | `false` | `true` |
+
+```java
+String empty = "";
+String nullStr = null;
+
+System.out.println(empty.length());     // 0  -> کار می‌کند
+System.out.println(nullStr.length());   // خطا: NullPointerException (بیشتر در ماژول ۱۱)
+```
+
+### چطور امن هر دو حالت را بررسی کنیم؟
+
+چون `str.isEmpty()` وقتی `str` برابر `null` باشد خطا می‌دهد، باید اول چک کنی `null` نیست:
+
+```java
+if (str == null || str.isEmpty()) {
+    System.out.println("رشته خالی است یا اصلاً وجود ندارد");
+}
+```
+
+⚠️ **ترتیب اینجا حیاتی است!** به‌خاطر رفتار **Short-Circuit** عملگر `||` (یادت هست ماژول ۰۲؟)، اگر
+`str == null` باشد، جاوا اصلاً سراغ `str.isEmpty()` نمی‌رود (چون نتیجه‌ی `||` از قبل معلوم شده: `true`).
+اما اگر ترتیب را برعکس بنویسی، وقتی `str` واقعاً `null` باشد، خطا می‌گیری:
+
+```java
+// درست: null == اول چک می‌شود، اگر true بود، isEmpty() اصلاً اجرا نمی‌شود
+if (str == null || str.isEmpty()) { ... }
+
+// اشتباه: اگر str واقعاً null باشد، همین‌جا NullPointerException می‌گیری!
+if (str.isEmpty() || str == null) { ... }
+```
+
+### یک ترفند امن دیگر برای مقایسه با `.equals()`
+
+اگر می‌خواهی یک متغیر را با یک رشته‌ی ثابت (literal) مقایسه کنی، **رشته‌ی ثابت را اول بنویس**، نه متغیر
+را — این‌طوری حتی اگر متغیر `null` باشد، به‌جای خطا، فقط `false` می‌گیری:
+
+```java
+String status = null;
+
+// اشتباه: اگر status برابر null باشد، NullPointerException می‌گیری
+if (status.equals("active")) { ... }
+
+// درست: اگر status برابر null باشد، فقط false برمی‌گردد، خطا نمی‌گیری
+if ("active".equals(status)) { ... }
+```
+
 ### String Formatting
 
 ```java
