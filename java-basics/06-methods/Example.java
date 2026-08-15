@@ -34,6 +34,37 @@ public class Example {
         return score >= passingThreshold;
     }
 
+    // return داخل if: چند شرط پشت‌سرهم، بدون نیاز به else
+    public static String getGrade(int score) {
+        if (score >= 90) {
+            return "A"; // اگر این اجرا شود، بقیه‌ی متد اصلاً اجرا نمی‌شود
+        }
+        if (score >= 70) {
+            return "B";
+        }
+        return "C";
+    }
+
+    // Guard clause: خروج زودهنگام برای ورودی نامعتبر
+    public static double calculateDiscount(double price, boolean isMember) {
+        if (price <= 0) {
+            return 0; // guard clause
+        }
+        if (isMember) {
+            return price * 0.9;
+        }
+        return price;
+    }
+
+    // return بدون مقدار در یک متد void
+    public static void processOrder(int quantity) {
+        if (quantity <= 0) {
+            System.out.println("Invalid quantity");
+            return; // فقط از متد خارج می‌شود
+        }
+        System.out.println("Processing " + quantity + " items");
+    }
+
     public static void main(String[] args) {
         int sum = add(3, 5);
         System.out.println("add(3, 5) = " + sum);
@@ -52,5 +83,17 @@ public class Example {
 
         boolean passed = isPassingScore(85, 70);
         System.out.println("Passed: " + passed);
+
+        // return داخل if
+        System.out.println("getGrade(95) = " + getGrade(95));
+        System.out.println("getGrade(75) = " + getGrade(75));
+        System.out.println("getGrade(50) = " + getGrade(50));
+
+        System.out.println("calculateDiscount(100, true) = " + calculateDiscount(100, true));
+        System.out.println("calculateDiscount(100, false) = " + calculateDiscount(100, false));
+        System.out.println("calculateDiscount(-5, true) = " + calculateDiscount(-5, true));
+
+        processOrder(5);
+        processOrder(-1);
     }
 }
