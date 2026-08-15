@@ -45,8 +45,31 @@ class BankAccount {
     }
 }
 
+// کلاسی برای نشان دادن مقدار پیش‌فرض فیلدها وقتی مقداردهی نشوند
+class DefaultValuesDemo {
+    int defaultInt;
+    double defaultDouble;
+    boolean defaultBoolean;
+    char defaultChar;
+    String defaultString; // Object است، نه primitive -> پیش‌فرضش null
+    int[] defaultArray;    // آرایه هم Object است -> پیش‌فرضش null
+
+    void printDefaults() {
+        System.out.println("defaultInt: " + defaultInt);
+        System.out.println("defaultDouble: " + defaultDouble);
+        System.out.println("defaultBoolean: " + defaultBoolean);
+        System.out.println("defaultChar code: " + (int) defaultChar); // 0 (کاراکتر نامرئی)
+        System.out.println("defaultString: " + defaultString);
+        System.out.println("defaultArray: " + defaultArray);
+    }
+}
+
 public class Example {
     public static void main(String[] args) {
+        // نشان دادن مقدار پیش‌فرض فیلدهای مقداردهی‌نشده
+        System.out.println("--- Default field values ---");
+        new DefaultValuesDemo().printDefaults();
+
         // ساختن دو شیء مستقل از یک کلاس
         BankAccount aliAccount = new BankAccount("Ali", 1000.0);
         BankAccount saraAccount = new BankAccount("Sara", 2000.0);
